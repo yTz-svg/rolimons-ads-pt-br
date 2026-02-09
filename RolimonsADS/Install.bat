@@ -1,36 +1,30 @@
-echo off
+@echo off
 
-
-echo Verifique que seu computador tem python3 caso não tenha a execução não funcionara
-
+echo Verifique se seu computador tem Python 3 instalado.
+echo Caso nao tenha, a execucao nao funcionara.
 
 timeout /t 5
 
-echo Install for requests
-pip install requests
+echo.
+echo Instalando dependencias...
+echo.
+
+if exist requirements.txt (
+  echo Usando requirements.txt...
+  pip install -r ../requirements.txt
+) else (
+  echo Instalando manualmente...
+  pip install requests
+  pip install discord-webhook
+)
+
 timeout /t 3
 cls
 
-
-
-echo Install for discord_webhook
-pip install discord_webhook
-timeout /t 3
-cls
-
-
-echo Install for json
-pip install json
-timeout /t 3
-cls
-
-echo Install for time
-pip install time
-timeout /t 3
-cls
-
-echo Instalado com sucesso
-echo criado por yTz 1000
+echo.
+echo Instalado com sucesso!
+echo Criado por yTz 1000
+echo.
 timeout /t 5
 
 exit
